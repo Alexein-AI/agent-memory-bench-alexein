@@ -1,0 +1,10 @@
+Notes:
+- Values are listed as stated, newest first.
+
+Memories:
+[1] (known, current) Quillon v2 · launch target: 2026-07-14 [said 2026-05-15]; 2026-06-30 [said 2026-04-28]
+[2] (known) A line put together for this question.
+[3] (fact) (said 2026-05-15) The Quillon v2 launch moved from June 30 to July 14.
+[4] (excerpt, 2026-05-15T10:02:00Z, in #dm-sam) [S:D200SAM001_dm@2026-05-15] moving the quillon launch to july 14 so the rate-limit hardening ships
+    part of: Moving the Quillon v2 launch date
+[5] (excerpt, 2026-04-28T09:00:00Z) [E:2026-04-28T09-00-00__00000000] Subject: Quillon v2 plan

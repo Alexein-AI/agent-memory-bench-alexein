@@ -1,0 +1,7 @@
+# NVIDIA's benchmark as setup.sh fetches it, your own runs, and the loader's progress
+/vendor/
+/runs/
+/.load-state/
+__pycache__/
+.DS_Store
+.env

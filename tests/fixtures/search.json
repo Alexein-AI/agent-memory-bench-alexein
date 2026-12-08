@@ -1,0 +1,54 @@
+{
+  "query": "What is the current internal launch target date for Quillon v2? Answer with the date only.",
+  "search_id": "srch_example",
+  "answerable": true,
+  "notes": [
+    "Values are listed as stated, newest first.",
+    ""
+  ],
+  "memories": [
+    {
+      "type": "known",
+      "text": "Quillon v2 · launch target: 2026-07-14 [said 2026-05-15]; 2026-06-30 [said 2026-04-28]",
+      "section": "current",
+      "from": null,
+      "ref": null
+    },
+    {
+      "type": "known",
+      "text": "A line put together for this question.",
+      "section": null,
+      "from": null,
+      "ref": null
+    },
+    {
+      "type": "fact",
+      "ref": "mem_fact_example",
+      "text": "(said 2026-05-15) The Quillon v2 launch moved from June 30 to July 14.",
+      "source": "mem_excerpt_example",
+      "from": "other",
+      "date": "2026-05-15T10:02:00Z"
+    },
+    {
+      "type": "excerpt",
+      "ref": "mem_excerpt_example",
+      "text": "[S:D200SAM001_dm@2026-05-15] moving the quillon launch to july 14 so the rate-limit hardening ships",
+      "date": "2026-05-15T10:02:00Z",
+      "added_at": "2026-12-08T09:00:00Z",
+      "session": "#dm-sam",
+      "roles": [],
+      "part_of": "Moving the Quillon v2 launch date"
+    },
+    {
+      "type": "excerpt",
+      "ref": "mem_excerpt_example_2",
+      "text": "[E:2026-04-28T09-00-00__00000000] Subject: Quillon v2 plan",
+      "date": "2026-04-28T09:00:00Z",
+      "added_at": "2026-12-08T09:00:00Z",
+      "session": null,
+      "roles": [],
+      "part_of": null
+    }
+  ],
+  "mode": "full"
+}
