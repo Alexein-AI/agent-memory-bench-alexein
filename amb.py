@@ -425,9 +425,9 @@ def render(found: dict[str, Any]) -> str:
 
 
 def search_body(question: str, asked: str) -> dict[str, Any]:
-    """One search as of the day asked, checking each memory against the question (`fast: false`), as
+    """One search as of the day asked, checking each memory against the question (`check: true`), as
     the published run's search did. The check is asked for, not left to the default."""
-    return {"query": question, "before": asked, "fast": False}
+    return {"query": question, "before": asked, "check": True}
 
 
 def user_message(context: str, asked: str, question: str) -> str:
