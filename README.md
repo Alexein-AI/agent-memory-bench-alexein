@@ -52,7 +52,7 @@ with a JSON object; its `answer` and `source_ids` are graded.
 
 ## Results (the published run)
 
-Every published answer here came from search that checked each memory against the question (`fast: false`), the
+Every published answer here came from search that checked each memory against the question (`check: true`), the
 search's default when this run was made. `amb.py` asks for that check on every search ("Asking", below), so a run
 of your own reads the same kind of search whatever the default.
 
@@ -251,13 +251,13 @@ For each question, in the order of NVIDIA's `questions.jsonl`, `ask` sends one s
 ([docs](https://docs.alexein.ai/api/search)):
 
 ```json
-{"query": "<the question>", "before": "2026-05-28", "fast": false}
+{"query": "<the question>", "before": "2026-05-28", "check": true}
 ```
 
 `before` is the day the question is asked: the search answers as of that day, and nothing said after it is used.
 It does not narrow the search. Every corpus A item is dated before it.
 
-`fast: false` has the search check each memory against the question, as every search of the published run did.
+`check: true` has the search check each memory against the question, as every search of the published run did.
 It is sent, not left to the default, so that a run reads checked search whatever the default is. It is still one
 search on your plan. The answer's `mode` says what you got: `full` when the search was checked.
 

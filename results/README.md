@@ -13,7 +13,7 @@ verdicts, byte for byte.
 | `full-context-corpus-b-verdicts.jsonl` | 96 | The corpus B reference: the reader given NVIDIA's answer contract and the whole corpus, every document in date order, as its system prompt. 78 are correct. Its answers are not kept; its verdicts are. |
 
 Every row of both answers files was answered: none carries an `error`. Every answer came from search that checked
-each memory against the question (`fast: false`), the search's default when this run was made. The reader was
+each memory against the question (`check: true`), the search's default when this run was made. The reader was
 `nvidia/nemotron-3-ultra-550b-a55b` through OpenRouter at temperature 0, with NVIDIA's `ANSWER_CONTRACT` as the
 system prompt, as described in the top-level README.
 
