@@ -424,6 +424,12 @@ def render(found: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
+def search_body(question: str, asked: str) -> dict[str, Any]:
+    """One search as of the day asked, checking each memory against the question (`fast: false`), as
+    the published run's search did. The check is asked for, not left to the default."""
+    return {"query": question, "before": asked, "fast": False}
+
+
 def user_message(context: str, asked: str, question: str) -> str:
     return f"Memory:\n{context}\n\nToday is {asked}.\nQuestion: {question}"
 
@@ -503,7 +509,7 @@ def ask(corpus: str, client: Alexein, openrouter_key: str, *, out: Path, system:
             if wait > 0:
                 client.sleep(wait)
             last = clock()
-            asked = {"query": q["question"], "before": ASKED[corpus]}
+            asked = search_body(q["question"], ASKED[corpus])
             status, found, _ = client.call("/v2/memory/search", json.dumps(asked).encode(),
                                            request_id=f"amb-ask-{corpus}-{q['id']}"[:128])
             if status == 402:
@@ -796,7 +802,7 @@ def main(argv: list[str] | None = None) -> int:
         d = digest(plan(corpus))
         for q in questions(corpus)[: a.dry_run]:
             print(f"--- POST {a.api}/v2/memory/search  X-Alexein-User: {user}")
-            print(json.dumps({"query": q["question"], "before": ASKED[corpus]}, ensure_ascii=False))
+            print(json.dumps(search_body(q["question"], ASKED[corpus]), ensure_ascii=False))
             print(f"--- POST {OPENROUTER}  (the search's answer rendered where <context> stands)")
             print(json.dumps(reader_payload(system, user_message("<context>", ASKED[corpus], q["question"]), a.reader),
                              ensure_ascii=False, indent=1))

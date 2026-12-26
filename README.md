@@ -52,6 +52,10 @@ with a JSON object; its `answer` and `source_ids` are graded.
 
 ## Results (the published run)
 
+Every published answer here came from search that checked each memory against the question (`fast: false`), the
+search's default when this run was made. `amb.py` asks for that check on every search ("Asking", below), so a run
+of your own reads the same kind of search whatever the default.
+
 Corpus A, 186 questions, made by `python3 amb.py compare --published` from `results/published/` and NVIDIA's
 `results/runs/` (a paired, per-question comparison; p is the two-sided exact McNemar test on the questions where the
 two disagree):
@@ -185,7 +189,8 @@ python3 amb.py ask --yes                       # 186 searches and 186 reader cal
 search's whole answer is kept in `runs/a/searches.jsonl`, and each question's row in `runs/a/answers.jsonl` as it
 finishes: the answer, the cited ids, the context's length, the search's `answerable` and `mode`, and the reader's
 tokens and cost. A stopped `ask` resumes at the first question without a row. A question that failed is a row with
-an `error`, and the next `ask` asks it again (another search on your plan); count those rows before you read a score.
+an `error`, and the next `ask` asks it again (another search on your plan); count those rows before you read a score,
+and the rows whose `mode` is not `full`: their search was not checked against the question.
 `--limit 5` asks five questions, for a first look.
 
 ### Score
@@ -246,11 +251,15 @@ For each question, in the order of NVIDIA's `questions.jsonl`, `ask` sends one s
 ([docs](https://docs.alexein.ai/api/search)):
 
 ```json
-{"query": "<the question>", "before": "2026-05-28"}
+{"query": "<the question>", "before": "2026-05-28", "fast": false}
 ```
 
 `before` is the day the question is asked: the search answers as of that day, and nothing said after it is used.
 It does not narrow the search. Every corpus A item is dated before it.
+
+`fast: false` has the search check each memory against the question, as every search of the published run did.
+It is sent, not left to the default, so that a run reads checked search whatever the default is. It is still one
+search on your plan. The answer's `mode` says what you got: `full` when the search was checked.
 
 The search's answer is rendered into the reader's context by `amb.render`, deterministically:
 
