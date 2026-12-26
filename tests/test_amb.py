@@ -301,7 +301,7 @@ class Asking(unittest.TestCase):
         self.assertEqual(self.run_ask(api, reader), 0)
         qs = A.questions("a")[:3]
         searches = [c for c in api.calls if c["path"] == "/v2/memory/search"]
-        self.assertEqual([c["body"] for c in searches], [{"query": q["question"], "before": "2026-05-28"} for q in qs])
+        self.assertEqual([c["body"] for c in searches], [{"query": q["question"], "before": "2026-05-28", "fast": False} for q in qs])
         self.assertEqual(len(reader.calls), 3)
         context = A.render(json.loads((FIXTURES / "search.json").read_text()))
         first = reader.calls[0]
@@ -342,7 +342,7 @@ class Asking(unittest.TestCase):
         out = io.StringIO()
         with redirect_stdout(out):
             self.assertEqual(A.main(["ask", "--dry-run", "1"]), 0)
-        self.assertIn('"before": "2026-05-28"', out.getvalue())
+        self.assertIn('"before": "2026-05-28", "fast": false}', out.getvalue())
         self.assertIn("186 questions", out.getvalue())
 
 
