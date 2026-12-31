@@ -49,17 +49,14 @@ OPENROUTER = "https://openrouter.ai/api/v1/chat/completions"
 READER = "nvidia/nemotron-3-ultra-550b-a55b"
 USER_AGENT = "agent-memory-bench-alexein/1"
 
-# The corpus owner, whose own messages say `self`; and the day each corpus's questions are asked: the
-# day after it ends, as the published run asked them.
 OWNER = {"a": "Alex Chen", "b": "Dana Okafor"}
 ASKED = {"a": "2026-05-28", "b": "2027-09-25"}
 PARTS = ("part_a", "part_b")
 
-MAX_ITEMS = 500  # per add, the API's bound
-MAX_BODY = 900_000  # bytes per request, under the API's 1,000,000
-STATUS_IDS = 500  # ids per status call
+MAX_ITEMS = 500
+MAX_BODY = 900_000
+STATUS_IDS = 500
 
-# NVIDIA's two published reference runs on corpus A, as they are named here.
 NVIDIA_RUNS = (
     ("NVIDIA's self model (published reference run)", "self-model_corpus-a_nemotron"),
     ("NVIDIA's agentic RAG baseline (published reference run)", "agentic-rag_corpus-a_nemotron"),
@@ -70,9 +67,6 @@ OURS_PUBLISHED = "Alexein (published run, 2026-12-07)"
 def default_user(corpus: str) -> str:
     return os.environ.get("ALEXEIN_USER") or f"amb-corpus-{corpus}"
 
-
-# --------------------------------------------------------------------------------------------
-# Reading the corpus. The mapping is the published run's, byte for byte.
 
 
 def _front(text: str) -> tuple[dict[str, str], str]:
@@ -207,9 +201,6 @@ def contract(bench: Path | None = None) -> str:
     return ANSWER_CONTRACT
 
 
-# --------------------------------------------------------------------------------------------
-# Talking to the APIs
-
 
 class Stop(Exception):
     """A response that retrying will not fix."""
@@ -279,9 +270,6 @@ class Alexein:
                     url=self.api + path, headers=headers, body=body)
 
 
-# --------------------------------------------------------------------------------------------
-# load and check
-
 
 def _state_path(base: Path, api: str, user: str) -> Path:
     host = urllib.parse.urlsplit(api).netloc.replace(":", "_") or "api"
@@ -312,7 +300,7 @@ def check(client: Alexein, ids: list[str], *, wait: bool, every: float) -> int:
             chunk = ids[i:i + STATUS_IDS]
             status, answer, _ = client.call("/v2/memory/status", json.dumps({"items": chunk}).encode(),
                                             request_id=f"amb-status-{i:05d}", attempts=6)
-            if status == 404:  # nothing added for this app user yet
+            if status == 404:
                 tally["unknown"] = tally.get("unknown", 0) + len(chunk)
                 continue
             if status != 200:
@@ -388,9 +376,6 @@ def load(requests: list[tuple[str, list[dict[str, Any]]]], client: Alexein, *, s
     print("all batches accepted. `python3 amb.py check --wait` says when every item is processed; ask after that.")
     return 0
 
-
-# --------------------------------------------------------------------------------------------
-# ask: one search per question, its answer rendered as the reader's context
 
 
 def render(found: dict[str, Any]) -> str:
@@ -528,7 +513,7 @@ def ask(corpus: str, client: Alexein, openrouter_key: str, *, out: Path, system:
         except Stop as e:
             print(str(e), file=sys.stderr)
             return 2
-        except Exception as e:  # a failed question is a row
+        except Exception as e:
             row["error"] = f"{type(e).__name__}: {e}"
             errors += 1
         _append(answers, row)
@@ -542,9 +527,6 @@ def ask(corpus: str, client: Alexein, openrouter_key: str, *, out: Path, system:
     print(f"{len(rows)} rows in {answers}; {left} with an error; reader tokens {tin} in, {tout} out; ${usd:.4f}")
     return 1 if errors else 0
 
-
-# --------------------------------------------------------------------------------------------
-# grade, compare, table
 
 
 def grade_rows(corpus: str, rows: dict[str, dict[str, Any]], bench: Path | None = None) -> list[dict[str, Any]]:
@@ -655,8 +637,6 @@ def table(corpus: str, answers: Path, bench: Path | None = None) -> str:
     return "\n".join(out)
 
 
-# --------------------------------------------------------------------------------------------
-
 
 def file_list(bench: Path) -> list[str]:
     """Every file of the benchmark this repository reads, relative to its folder."""
@@ -749,7 +729,7 @@ def main(argv: list[str] | None = None) -> int:
             out = answers.with_name("verdicts.jsonl") if answers.name == "answers.jsonl" else answers.with_name(
                 answers.name.replace("answers", "verdicts"))
             if answers.resolve().parent == PUBLISHED.resolve():
-                out = RUNS / f"published-{corpus}" / "verdicts.jsonl"  # never overwrite the published record
+                out = RUNS / f"published-{corpus}" / "verdicts.jsonl"
             out.parent.mkdir(parents=True, exist_ok=True)
             with open(out, "w", encoding="utf-8") as fh:
                 for v in verdicts:
@@ -828,7 +808,6 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         return load(requests, client, state_path=_state_path(a.state, a.api, user), pace=a.pace,
                     between=not a.no_wait_between, every=a.every)
-    # ask
     openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if not openrouter_key:
         print("set OPENROUTER_API_KEY: the reader is called through OpenRouter", file=sys.stderr)

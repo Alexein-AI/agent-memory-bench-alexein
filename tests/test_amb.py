@@ -21,8 +21,6 @@ import amb as A  # noqa: E402
 if not (A.BENCH / "bench" / "grader.py").exists():
     raise SystemExit(f"NVIDIA's benchmark is not at {A.BENCH}: run ./setup.sh first (or set AMB_BENCH)")
 
-# The digests of the exact requests a default load sends (the mapping, 100 items per request). The README
-# quotes corpus A's; a change to the corpus, the mapping or the batching changes them.
 DIGEST = {
     "a": "7f271687e18a1a24d20307ccc767fbd4147c59234daa7d1ea4e4c938badb5a19",
     "b": "b2efd26e3189dea19fe705053ce3ae2692ce6d36263c0e3c54f8646cb3639df0",
@@ -36,7 +34,6 @@ ITEMS = {c: [it for _, g in PLANS[c] for it in g] for c in "ab"}
 
 class Mapping(unittest.TestCase):
     def test_counts(self):
-        # NVIDIA's counts.json: corpus A 200 emails and 559 Slack messages; corpus B 100 emails, 383 messages.
         for c, emails, lines, a_part, b_part in (("a", 200, 559, 342, 417), ("b", 100, 383, 268, 215)):
             src = [it["metadata"]["source"] for it in ITEMS[c]]
             self.assertEqual((src.count("email"), src.count("chat")), (emails, lines))

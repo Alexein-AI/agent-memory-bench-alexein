@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
-# Checks the tools and fetches NVIDIA's Agent Memory Benchmark at the revision the published run used: a sparse,
-# partial clone of NVIDIA/nemoclaw-community holding only examples/tools/agent-memory-benchmark, in vendor/.
-# Then checks every file this repository reads against SHA256SUMS. Safe to run again.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 REPO="https://github.com/NVIDIA/nemoclaw-community.git"
-REVISION="d21c68131a6eb4fc6f297791739e46e487735745"   # d21c681, 2026-11-30
+REVISION="d21c68131a6eb4fc6f297791739e46e487735745"
 SUBDIR="examples/tools/agent-memory-benchmark"
 VENDOR="vendor/nemoclaw-community"
 
